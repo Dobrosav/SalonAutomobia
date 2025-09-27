@@ -1,0 +1,211 @@
+﻿<Window x:Class="SalanAutomobila.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SalanAutomobila"
+        mc:Ignorable="d"
+        Title="Salon Automobila - Glavni Meni" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized">
+    
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2c3e50" Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Vertical">
+                    <TextBlock x:Name="txtSalonInfo" Text="🚗 AUTO SALON" 
+                               FontSize="28" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Right">
+                    <TextBlock x:Name="txtKorisnik" Text="Dobrodošli, " 
+                               FontSize="16" Foreground="White" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="txtZarada" Text="Vaša zarada: " 
+                               FontSize="14" Foreground="#ecf0f1" HorizontalAlignment="Right"/>
+                    <Button x:Name="btnOdjava" Content="Odjava" 
+                            Background="#e74c3c" Foreground="White" BorderThickness="0"
+                            Padding="15,5" Margin="0,5,0,0" Cursor="Hand"
+                            Click="BtnOdjava_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <TabControl Grid.Row="1" Margin="10">
+
+            <!-- Automobili Tab -->
+            <TabItem Header="🚗 Automobili" FontSize="16">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Automobili Controls -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnDodajAutomobil" Content="Dodaj Automobil" 
+                                Background="#27ae60" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnDodajAutomobil_Click"/>
+                        <Button x:Name="btnIzmeniAutomobil" Content="Izmeni Automobil" 
+                                Background="#f39c12" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnIzmeniAutomobil_Click"/>
+                        <Button x:Name="btnObrisiAutomobil" Content="Obriši Automobil" 
+                                Background="#e74c3c" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnObrisiAutomobil_Click"/>
+                        <Button x:Name="btnProdajAutomobil" Content="Prodaj Automobil" 
+                                Background="#8e44ad" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnProdajAutomobil_Click"/>
+                    </StackPanel>
+
+                    <!-- Automobili DataGrid -->
+                    <DataGrid Grid.Row="1" x:Name="dgAutomobili" AutoGenerateColumns="False"
+                              CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              SelectionMode="Single" AlternationCount="2">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Identifikacioni broj" Binding="{Binding IdentifikacioniBroj}" Width="150"/>
+                            <DataGridTextColumn Header="Marka" Binding="{Binding Marka.Naziv}" Width="120"/>
+                            <DataGridTextColumn Header="Model" Binding="{Binding Model.Naziv}" Width="120"/>
+                            <DataGridTextColumn Header="Godište" Binding="{Binding Godiste}" Width="80"/>
+                            <DataGridTextColumn Header="Snaga (KS)" Binding="{Binding Snaga}" Width="100"/>
+                            <DataGridTextColumn Header="Pogon" Binding="{Binding Pogon}" Width="120"/>
+                            <DataGridTextColumn Header="Cena nabavke" Binding="{Binding PoslovneInformacije.CenaNabavke, StringFormat=C}" Width="120"/>
+                            <DataGridTextColumn Header="Prodat" Binding="{Binding PoslovneInformacije.Prodato}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Search Panel -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="Pretraga:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox x:Name="txtPretragaAutomobili" Width="200" Margin="0,0,10,0" 
+                                 TextChanged="TxtPretragaAutomobili_TextChanged"/>
+                        <ComboBox x:Name="cmbTipPretrage" Width="150" Margin="0,0,10,0">
+                            <ComboBoxItem Content="Sve" IsSelected="True"/>
+                            <ComboBoxItem Content="Marka"/>
+                            <ComboBoxItem Content="Model"/>
+                            <ComboBoxItem Content="Dostupni"/>
+                            <ComboBoxItem Content="Prodati"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Marke Tab -->
+            <TabItem Header="🏭 Marke" FontSize="16">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnDodajMarku" Content="Dodaj Marku" 
+                                Background="#27ae60" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnDodajMarku_Click"/>
+                        <Button x:Name="btnIzmeniMarku" Content="Izmeni Marku" 
+                                Background="#f39c12" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnIzmeniMarku_Click"/>
+                        <Button x:Name="btnObrisiMarku" Content="Obriši Marku" 
+                                Background="#e74c3c" Foreground="White" Padding="15,8"
+                                Click="BtnObrisiMarku_Click"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="dgMarke" AutoGenerateColumns="False"
+                              CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="200"/>
+                            <DataGridTextColumn Header="Država nastanka" Binding="{Binding DrzavaNastanka}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Modeli Tab -->
+            <TabItem Header="🔧 Modeli" FontSize="16">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnDodajModel" Content="Dodaj Model" 
+                                Background="#27ae60" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnDodajModel_Click"/>
+                        <Button x:Name="btnIzmeniModel" Content="Izmeni Model" 
+                                Background="#f39c12" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnIzmeniModel_Click"/>
+                        <Button x:Name="btnObrisiModel" Content="Obriši Model" 
+                                Background="#e74c3c" Foreground="White" Padding="15,8"
+                                Click="BtnObrisiModel_Click"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="dgModeli" AutoGenerateColumns="False"
+                              CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="200"/>
+                            <DataGridTextColumn Header="Marka" Binding="{Binding Marka.Naziv}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Korisnici Tab -->
+            <TabItem Header="👥 Korisnici" FontSize="16">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnDodajKorisnika" Content="Dodaj Korisnika" 
+                                Background="#27ae60" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnDodajKorisnika_Click"/>
+                        <Button x:Name="btnIzmeniKorisnika" Content="Izmeni Korisnika" 
+                                Background="#f39c12" Foreground="White" Padding="15,8"
+                                Margin="0,0,10,0" Click="BtnIzmeniKorisnika_Click"/>
+                        <Button x:Name="btnObrisiKorisnika" Content="Obriši Korisnika" 
+                                Background="#e74c3c" Foreground="White" Padding="15,8"
+                                Click="BtnObrisiKorisnika_Click"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="dgKorisnici" AutoGenerateColumns="False"
+                              CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="150"/>
+                            <DataGridTextColumn Header="Korisničko ime" Binding="{Binding KorisnickoIme}" Width="150"/>
+                            <DataGridTextColumn Header="JMBG" Binding="{Binding JMBG}" Width="150"/>
+                            <DataGridTextColumn Header="Zarada" Binding="{Binding Zarada, StringFormat=C}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Console Tab -->
+        </TabControl>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#34495e" Padding="15,10">
+            <TextBlock Text="© 2024 Salon Automobila - Sva prava zadržana" 
+                       Foreground="White" HorizontalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>

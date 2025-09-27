@@ -1,0 +1,70 @@
+﻿<Window x:Class="SalanAutomobila.Views.ProdajaDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Prodaja Automobila" Height="500" Width="450"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Prodaj Automobil" 
+                   FontSize="20" FontWeight="Bold" Margin="0,0,0,20"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Form -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <!-- Car Info -->
+                <GroupBox Header="Informacije o automobilu" Margin="0,0,0,20">
+                    <StackPanel Margin="10">
+                        <TextBlock x:Name="txtAutoInfo" FontWeight="SemiBold" FontSize="14"/>
+                        <TextBlock x:Name="txtCenaNabavke" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Sale Info -->
+                <TextBlock Text="Cena prodaje (€):" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtCenaProdaje" Margin="0,0,0,15" Height="30" Padding="5"/>
+
+                <TextBlock Text="Datum prodaje:" Margin="0,0,0,5"/>
+                <DatePicker x:Name="dpDatumProdaje" Margin="0,0,0,15" Height="30"/>
+
+                <!-- Customer Info -->
+                <GroupBox Header="Podaci o kupcu" Margin="0,10,0,0">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Ime kupca:" Margin="0,0,0,5"/>
+                        <TextBox x:Name="txtImeKupca" Margin="0,0,0,15" Height="30" Padding="5"/>
+
+                        <TextBlock Text="Broj lične karte:" Margin="0,0,0,5"/>
+                        <TextBox x:Name="txtBrojLicneKarte" Margin="0,0,0,15" Height="30" Padding="5"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Commission calculation -->
+                <GroupBox Header="Kalkulacija provizije" Margin="0,10,0,0">
+                    <StackPanel Margin="10">
+                        <TextBlock x:Name="txtProvizija" Text="Provizija će biti izračunata automatski."
+                                   FontStyle="Italic" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="btnProdaj" Content="Prodaj" 
+                    Background="#27ae60" Foreground="White" 
+                    Padding="20,10" Margin="0,0,10,0" 
+                    Click="BtnProdaj_Click"/>
+            <Button x:Name="btnOtkazi" Content="Otkaži" 
+                    Background="#95a5a6" Foreground="White" 
+                    Padding="20,10" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
